@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ahmed Nabil — Video Editor</title>
+<meta name="description" content="أحمد نبيل، محرر فيديو. إعلانات وشورتس وفيديوهات يوتيوب بإيقاع يخلّي الناس تكمّل للآخر.">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Alexandria:wght@300;400;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#070a1f;--blue:#1328ff;--paper:#f4f5fb;--mute:#6b7090;--line:rgba(7,10,31,.16)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:Alexandria,Tahoma,sans-serif;font-weight:300;line-height:1.7;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+bdi{direction:ltr;unicode-bidi:isolate}
+.disp{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:.92;letter-spacing:.005em;direction:ltr}
+.mono{font-family:"Space Mono",monospace;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;direction:ltr}
+.blue{color:var(--blue)}
+.wrap{padding:0 clamp(16px,4vw,44px);max-width:1400px;margin:auto}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;direction:ltr;padding:16px clamp(16px,4vw,44px);transition:background .3s,color .3s}
+nav.solid{background:rgba(244,245,251,.9);backdrop-filter:blur(10px)}
+nav .logo{font:400 1.35rem Anton,sans-serif;letter-spacing:.02em}
+nav ul{display:flex;gap:26px;list-style:none}
+nav ul a{font:400 .72rem "Space Mono",monospace;text-transform:uppercase;letter-spacing:.06em}
+nav ul a:hover{color:var(--blue)}
+.avail{display:flex;align-items:center;gap:8px}
+.avail::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--blue);animation:pulse 1.8s infinite}
+@keyframes pulse{50%{opacity:.25}}
+
+/* hero */
+.hero{min-height:100vh;min-height:100svh;padding-top:96px;display:flex;flex-direction:column;justify-content:space-between}
+.hero h1{font-size:clamp(3.4rem,13.2vw,12.5rem);display:flex;flex-wrap:wrap;align-items:center;gap:0 .18em}
+.hero h1 .row{display:flex;align-items:center;gap:.18em;flex-wrap:nowrap}
+.pill{display:inline-block;height:.78em;aspect-ratio:2.6;border-radius:999px;overflow:hidden;border:2px solid var(--blue);position:relative;flex:none;cursor:pointer;background:var(--ink)}
+.pill video{width:100%;height:100%;object-fit:cover;display:block}
+.pill span{position:absolute;inset:0;display:grid;place-items:center;font:700 .2em "Space Mono",monospace;color:#fff;letter-spacing:.08em;background:rgba(7,10,31,.35);transition:background .25s}
+.pill:hover span{background:rgba(19,40,255,.55)}
+.hero-foot{display:grid;grid-template-columns:1.2fr 1fr auto;gap:24px;align-items:end;padding-block:28px 28px;border-top:1px solid var(--line);margin-top:28px}
+.hero-foot p{max-width:380px;color:var(--mute);font-size:.95rem}
+.hero-foot .now{display:flex;gap:12px;align-items:center;direction:ltr}
+.hero-foot .now img{width:52px;height:52px;object-fit:cover;object-position:top;border-radius:4px}
+.hero-foot .now b{display:block;color:var(--blue);font-weight:400}
+.nums{text-align:left;direction:ltr}
+.nums div{margin:0}
+
+/* dark hero */
+.herobg{background:var(--ink);color:#fff}
+.herobg .hero h1 .blue{color:#4259ff}
+.herobg .hero-foot{border-top-color:rgba(255,255,255,.2)}
+.herobg .hero-foot p{color:#aeb3e6}
+.herobg .now b{color:#4f64ff}
+.herobg .pill{border-color:#4259ff}
+nav{color:#fff}
+nav.solid{background:rgba(7,10,31,.92);color:#fff}
+nav ul a:hover{color:#7f8fff}
+.avail::before{background:#4f64ff}
+/* marquee */
+.marq{background:var(--blue);color:#fff;overflow:hidden;white-space:nowrap;padding:14px 0;direction:ltr}
+.marq div{display:inline-flex;gap:30px;animation:mv 28s linear infinite;font:400 1.5rem Anton,sans-serif;text-transform:uppercase}
+.marq i{font-style:normal;opacity:.6}
+@keyframes mv{to{transform:translateX(-50%)}}
+
+/* sections */
+section{padding:clamp(70px,10vw,140px) 0;scroll-margin-top:50px}
+.dark{background:var(--ink);color:#fff}
+.dark .mono{color:#9aa0d8}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:clamp(32px,5vw,64px);direction:ltr}
+.sec-head h2{font-size:clamp(2.6rem,9vw,8rem)}
+.sec-head p{max-width:340px;color:#9aa0d8;direction:rtl;font-size:.95rem}
+
+/* work: vertical video rail */
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:20px;direction:ltr;scrollbar-width:thin;scrollbar-color:var(--blue) transparent}
+.reel{flex:0 0 clamp(210px,24vw,290px);scroll-snap-align:start;position:relative;aspect-ratio:9/16;border-radius:6px;overflow:hidden;background:#111;cursor:pointer;border:1px solid rgba(255,255,255,.14);transition:translate .3s,border-color .3s}
+.reel:hover{translate:0 -8px;border-color:var(--blue)}
+.reel video,.reel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.reel::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(7,10,31,.85),transparent 45%);pointer-events:none}
+.reel .cap{position:absolute;z-index:2;inset:auto 14px 14px 14px;display:flex;justify-content:space-between;align-items:flex-end;direction:rtl}
+.reel .cap b{font:400 1.5rem Anton,sans-serif;text-transform:uppercase;line-height:1;direction:ltr}
+.reel .cap small{font:400 .62rem "Space Mono",monospace;letter-spacing:.06em;color:#c9cdf5}
+.reel .snd{position:absolute;z-index:3;top:12px;left:12px;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.6);background:rgba(7,10,31,.5);color:#fff;font-size:.8rem;cursor:pointer;display:grid;place-items:center}
+.rail-ctl{display:flex;gap:10px;margin-top:18px;direction:ltr}
+.rail-ctl button{width:46px;height:46px;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;font-size:1.1rem;cursor:pointer;border-radius:50%}
+.rail-ctl button:hover{background:var(--blue);border-color:var(--blue)}
+.case{margin-top:clamp(40px,6vw,80px);display:grid;grid-template-columns:1fr 1fr;gap:30px;border-top:1px solid rgba(255,255,255,.18);padding-top:30px}
+.case h3{font-size:clamp(1.8rem,4vw,3.2rem)}
+.case p{color:#c4c8ee}
+
+/* youtube */
+.yt{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;direction:ltr}
+.yt a{display:block;direction:rtl}
+.yt img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:4px;display:block;transition:opacity .25s}
+.yt a:hover img{opacity:.8}
+.yt .v{font:400 2rem Anton,sans-serif;margin-top:10px;line-height:1;direction:ltr;text-align:left}
+.yt h3{font-size:.85rem;font-weight:700;line-height:1.5;margin-top:4px}
+.yt a:first-child{grid-column:span 2;grid-row:span 1}
+.yt a:first-child .v{font-size:3.4rem}
+
+/* services */
+.list{border-top:1px solid var(--line)}
+.item{display:grid;grid-template-columns:70px 1fr 1.2fr 30px;gap:20px;align-items:center;padding:26px 0;border-bottom:1px solid var(--line);direction:ltr;transition:padding .3s,background .3s}
+.item:hover{padding-inline:14px;background:rgba(19,40,255,.05)}
+.item h3{font:400 clamp(1.6rem,3.6vw,2.8rem) Anton,sans-serif;text-transform:uppercase;line-height:1}
+.item p{color:var(--mute);direction:rtl;font-size:.95rem}
+.item .ar{font-size:.85rem;color:var(--blue);font-weight:700;direction:rtl}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px;direction:ltr}
+.tools span{border:1px solid var(--ink);padding:8px 16px;border-radius:999px}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;direction:ltr}
+.step{padding:26px 22px 30px;border-left:1px solid rgba(255,255,255,.2);direction:rtl}
+.step:first-child{border-left:0;padding-left:0}
+.step strong{display:block;font:400 clamp(3rem,6vw,5rem) Anton,sans-serif;color:var(--blue);line-height:1;direction:ltr;text-align:left}
+.step h3{font-weight:700;margin:12px 0 4px}
+.step p{color:#aeb3e6;font-size:.9rem}
+
+/* contact */
+.contact{background:var(--blue);color:#fff;padding-bottom:0;overflow:hidden}
+.contact .big{font-size:clamp(2.6rem,10vw,9rem)}
+.contact .email{display:block;font:400 clamp(1rem,3.6vw,2.4rem) "Space Mono",monospace;margin:22px 0;direction:ltr;text-align:left;overflow-wrap:anywhere;border-bottom:2px solid #fff;padding-bottom:12px}
+.contact .cols{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;direction:ltr;margin-top:30px}
+.contact .cols a{display:block}
+.contact .cols a:hover{text-decoration:underline}
+.wordmark{font:400 clamp(5rem,26vw,24rem) Anton,sans-serif;text-transform:uppercase;line-height:.8;letter-spacing:-.01em;margin-top:40px;direction:ltr;white-space:nowrap;text-align:center;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.55);transform:translateY(12%)}
+.btn{display:inline-block;border:1.5px solid currentColor;border-radius:999px;padding:12px 26px;font:700 .72rem "Space Mono",monospace;letter-spacing:.08em;text-transform:uppercase;direction:ltr;transition:background .25s,color .25s}
+.btn:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.solid{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.solid:hover{background:var(--blue);border-color:var(--blue)}
+
+.about{display:grid;grid-template-columns:minmax(220px,380px) 1fr;gap:clamp(24px,5vw,70px);align-items:start}
+.about img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top;border-radius:6px;background:#14193f}
+.about .lead{font-size:clamp(1.15rem,2.2vw,1.6rem);font-weight:400;line-height:1.7;margin-bottom:16px}
+.about p{color:var(--mute);margin-bottom:12px}
+.about .list{margin-top:26px}
+.about .item{padding:16px 0}
+.about .item h3{font-size:clamp(1.3rem,2.6vw,2rem)}
+.films{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;direction:ltr}
+.film{position:relative;aspect-ratio:16/9;border-radius:6px;overflow:hidden;cursor:pointer;background:#0b0e28;color:#fff}
+.film.feat,.film:last-child:nth-child(even){grid-column:span 2}
+.film img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:scale .5s}
+.film:hover img{scale:1.04}
+.film::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(7,10,31,.88),transparent 55%)}
+.film .pl{position:absolute;z-index:2;top:50%;left:50%;translate:-50% -50%;width:64px;height:64px;border-radius:50%;border:1px solid #fff;background:rgba(255,255,255,.14);backdrop-filter:blur(6px);display:grid;place-items:center;transition:background .25s}
+.film:hover .pl{background:var(--blue);border-color:var(--blue)}
+.film .cap{position:absolute;z-index:2;inset:auto 18px 16px 18px}
+.film .cap b{display:block;font:400 clamp(1.3rem,3vw,2.2rem) Anton,sans-serif;text-transform:uppercase;line-height:1}
+.film .cap small{font:400 .65rem "Space Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:#c9cdf5}
+.lb video{aspect-ratio:auto}
+@media (max-width:900px){.about{grid-template-columns:1fr}.films{grid-template-columns:1fr}.film.feat{grid-column:auto}}
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:50;background:rgba(7,10,31,.94);display:none;place-items:center}
+.lb.on{display:grid}
+.lb video{max-height:88vh;max-width:92vw;aspect-ratio:9/16;background:#000;border-radius:6px}
+.lb button{position:absolute;top:18px;right:22px;background:none;border:1px solid #fff;color:#fff;border-radius:50%;width:44px;height:44px;font-size:1.1rem;cursor:pointer}
+
+.js .rv{opacity:0;translate:0 24px;transition:opacity .8s,translate .8s}
+.js .rv.in{opacity:1;translate:0 0}
+@media (max-width:900px){
+  nav ul{display:none}
+  .hero-foot{grid-template-columns:1fr}
+  .nums{text-align:right}
+  .yt{grid-template-columns:repeat(2,1fr)}
+  .yt a:first-child{grid-column:span 2}
+  .item{grid-template-columns:44px 1fr 24px}
+  .item p{grid-column:2/3}
+  .case{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .step:nth-child(3){border-left:0;padding-left:0}
+}
+@media (max-width:520px){.hero h1 .row.mid{flex-wrap:wrap}.steps{grid-template-columns:1fr}.step{border-left:0;padding-left:0;border-top:1px solid rgba(255,255,255,.2)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.marq div{animation:none}.js .rv{opacity:1;translate:none}*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav id="nav">
+  <a class="logo" href="#top">AHMED NABIL™</a>
+  <ul><li><a href="#about">About</a></li><li><a href="#youtube">YouTube</a></li><li><a href="#films">Videos</a></li><li><a href="#reels">Reels</a></li><li><a href="#contact">Contact</a></li></ul>
+  <span class="mono avail">Available for projects</span>
+</nav>
+
+<div class="herobg"><header class="hero wrap" id="top">
+  <h1 class="disp" aria-label="I edit videos people finish">
+    <span class="row">I EDIT <a class="pill" href="#work" aria-label="Play reel"><video src="media/web/commercial-2.mp4" poster="media/web/commercial-2.jpg" muted loop playsinline autoplay></video><span>PLAY REEL</span></a></span>
+    <span class="row mid">VIDEOS PEOPLE</span>
+    <span class="blue">FINISH.</span>
+  </h1>
+  <div class="hero-foot">
+    <p>محرر فيديو بيحوّل اللقطات الخام لإعلانات وشورتس وفيديوهات يوتيوب بإيقاع يشدّ المشاهد من أول ثانية لآخر ثانية.</p>
+    <div class="now mono"><img src="media/img/portrait.jpg" alt="Ahmed Nabil"><div><b>Ahmed Nabil</b>Video editor · Egypt</div></div>
+    <div class="nums mono"><div>↘ 5 years in video editing</div><div>↘ Audience on every platform</div><div>↘ Ads · Shorts · Long-form</div></div>
+  </div>
+</header></div>
+
+<div class="marq" aria-hidden="true"><div><span>Video Editing</span><i>✦</i><span>Short-form</span><i>✦</i><span>Ads</span><i>✦</i><span>Sound Cleanup</span><i>✦</i><span>YouTube</span><i>✦</i><span>Video Editing</span><i>✦</i><span>Short-form</span><i>✦</i><span>Ads</span><i>✦</i><span>Sound Cleanup</span><i>✦</i><span>YouTube</span><i>✦</i></div></div>
+
+
+
+
+
+
+
+
+
+<section id="about"><div class="wrap">
+  <div class="sec-head"><h2 class="disp">Who<br><span class="blue">am I?</span></h2></div>
+  <div class="about">
+    <img class="rv" src="media/img/portrait.jpg" alt="Ahmed Nabil">
+    <div class="rv">
+      <p class="lead">أنا أحمد نبيل، محرر فيديو وصانع محتوى على يوتيوب. بعمل مونتاج لفيديوهات طويلة وشورتس وإعلانات، وبهتم بالإيقاع والصوت قد اهتمامي بالصورة.</p>
+      <p>عندي <b>5 سنين خبرة</b> في الفيديو إيديتنج، واشتغلت على يوتيوب وشورتس وإعلانات. وعندي جمهور على كل المنصات، فبعرف إيه اللي بيخلّي الناس تكمّل الفيديو للآخر.</p>
+      <div class="list">
+        <div class="item"><span class="mono">01</span><h3>YouTube Editing</h3><p>فيديوهات طويلة بسرد وإيقاع وجرافيك.</p><span class="ar">↗</span></div>
+        <div class="item"><span class="mono">02</span><h3>Shorts &amp; Reels</h3><p>مقاطع رأسية بكابشن وهوك قوي.</p><span class="ar">↗</span></div>
+        <div class="item"><span class="mono">03</span><h3>Ads &amp; Brand Videos</h3><p>إعلانات بنسخ متعددة للتجربة.</p><span class="ar">↗</span></div>
+        <div class="item"><span class="mono">04</span><h3>Audio Cleanup</h3><p>تنقية الصوت وضبط المستوى.</p><span class="ar">↗</span></div>
+      </div>
+      <div class="tools mono"><span>Premiere Pro</span><span>Audition</span><span>Auphonic</span></div>
+    </div>
+  </div>
+</div></section>
+<section class="dark" id="youtube"><div class="wrap">
+  <div class="sec-head"><h2 class="disp">My <span class="blue">YouTube</span></h2><p>فيديوهات طويلة على قناة @ahmednabilvc بمشاهداتها الحقيقية.</p></div>
+  <div class="yt">
+    <a class="rv" href="https://youtu.be/SK3mZAEpFA0" target="_blank" rel="noopener"><img src="media/img/yt1.jpg" alt="" loading="lazy"><div class="v">413K</div><h3>أزاي بتوع الجيم بيستغلوك</h3></a>
+    <a class="rv" href="https://youtu.be/7hWGLUTUPk0" target="_blank" rel="noopener"><img src="media/img/yt2.jpg" alt="" loading="lazy"><div class="v">220K</div><h3>اشهر يوتيوبرز مصريين دمروا مسيرتهم علي اليوتيوب</h3></a>
+    <a class="rv" href="https://youtu.be/D-UvpHbcz5A" target="_blank" rel="noopener"><img src="media/img/yt3.jpg" alt="" loading="lazy"><div class="v">147K</div><h3>اسوء فيلم مصري في تاريخ السينما</h3></a>
+    <a class="rv" href="https://youtu.be/WDcuA5R-WK8" target="_blank" rel="noopener"><img src="media/img/yt4.jpg" alt="" loading="lazy"><div class="v">125K</div><h3>كل حاجة غلط في محمود الدره</h3></a>
+    <a class="rv" href="https://youtu.be/eehENDjD114" target="_blank" rel="noopener"><img src="media/img/yt5.jpg" alt="" loading="lazy"><div class="v">84K</div><h3>أسوء جيل علي الأنترنت المصري</h3></a>
+  </div>
+</div></section>
+
+<section id="films"><div class="wrap">
+  <div class="sec-head"><h2 class="disp">Longer<br><span class="blue">videos</span></h2><p style="color:var(--mute)">أمثلة بالعرض من شغلي. اضغط على أي فيديو لتشغيله.</p></div>
+  <div class="films">
+    <article class="film feat rv" data-src="media/web/wide-travel-money.mp4"><img src="media/web/wide-travel-money.jpg" alt="" loading="lazy"><span class="pl">▶</span><div class="cap"><b>Stop Wasting Money Travelling</b><small>YouTube · Talking head + subtitles</small></div></article>
+    <article class="film rv" data-src="media/web/wide-jill-dando.mp4"><img src="media/web/wide-jill-dando.jpg" alt="" loading="lazy"><span class="pl">▶</span><div class="cap"><b>True-crime documentary</b><small>YouTube · Narration + archive footage</small></div></article>
+    <article class="film rv" data-src="media/web/wide-app-vid.mp4"><img src="media/web/wide-app-vid.jpg" alt="" loading="lazy"><span class="pl">▶</span><div class="cap"><b>App promo</b><small>Promo · Motion + captions</small></div></article>
+    <article class="film rv" data-src="media/web/wide-norton-valley.mp4"><img src="media/web/wide-norton-valley.jpg" alt="" loading="lazy"><span class="pl">▶</span><div class="cap"><b>Norton Valley Whitetails</b><small>Brand video</small></div></article>
+  </div>
+</div></section>
+<section class="dark" id="reels"><div class="wrap">
+  <div class="sec-head"><h2 class="disp">Reels &amp;<br><span class="blue">Shorts</span></h2><p>مقاطع رأسية 9:16. مرّر الماوس على أي فيديو يشتغل، واضغط عليه عشان تتفرج بالصوت.</p></div>
+  <div class="rail" id="rail">
+    <!-- كل كارت: غيّر src و poster والاسم. المقاطع في media/web -->
+    <article class="reel rv" data-src="media/web/commercial-2.mp4"><video src="media/web/commercial-2.mp4" poster="media/web/commercial-2.jpg" muted loop playsinline preload="none"></video><div class="cap"><b>Ramadan Kareem</b><small>AD · 01</small></div></article>
+    <article class="reel rv" data-src="media/web/commercial-2b.mp4"><video src="media/web/commercial-2b.mp4" poster="media/web/commercial-2b.jpg" muted loop playsinline preload="none"></video><div class="cap"><b>Free Setup</b><small>AD · 02</small></div></article>
+    <article class="reel rv" data-src="media/web/commercial-1b.mp4"><video src="media/web/commercial-1b.mp4" poster="media/web/commercial-1b.jpg" muted loop playsinline preload="none"></video><div class="cap"><b>Ramadan Mubarak</b><small>AD · 03</small></div></article>
+    <article class="reel rv" data-src="media/web/commercial-3b.mp4"><video src="media/web/commercial-3b.mp4" poster="media/web/commercial-3b.jpg" muted loop playsinline preload="none"></video><div class="cap"><b>Catering Hook</b><small>AD · 04</small></div></article>
+    <article class="reel rv" data-src="media/web/commercial-4b.mp4"><video src="media/web/commercial-4b.mp4" poster="media/web/commercial-4b.jpg" muted loop playsinline preload="none"></video><div class="cap"><b>Fire &amp; Flavor</b><small>AD · 05</small></div></article>
+  </div>
+  <div class="rail-ctl"><button type="button" data-d="-1" aria-label="السابق">←</button><button type="button" data-d="1" aria-label="التالي">→</button></div>
+  <div class="case rv">
+    <h3 class="disp">Millions Gourmet<br><span class="blue">Ramadan campaign</span></h3>
+    <p>سلسلة إعلانات رأسية لحملة رمضان، بنسخ مختلفة للهوك والتصميم والـ CTA عشان يتجرّب أكتر من أسلوب.</p>
+  </div>
+</div></section>
+
+<section class="contact" id="contact"><div class="wrap">
+  <p class="mono">Let's work together</p>
+  <h2 class="disp big">Got footage?<br>Let's cut it.</h2>
+  <a class="email" href="mailto:ahmednabilvc@gmail.com?subject=Video%20editing%20project">ahmednabilvc@gmail.com</a>
+  <a class="btn solid" href="mailto:ahmednabilvc@gmail.com?subject=Video%20editing%20project">Email me ↗</a>
+  <div class="cols mono">
+    <div><a href="https://www.youtube.com/@ahmednabilvc" target="_blank" rel="noopener">YouTube ↗</a><a href="https://www.tiktok.com/@ahmednabilvc" target="_blank" rel="noopener">TikTok ↗</a></div>
+    <div><a href="https://www.instagram.com/ahmednabilvc" target="_blank" rel="noopener">Instagram ↗</a><a href="https://www.facebook.com/ahmednabilvc" target="_blank" rel="noopener">Facebook ↗</a></div>
+    <div>© 2026 Ahmed Nabil</div>
+  </div>
+  <div class="wordmark" aria-hidden="true">NABIL</div>
+</div></section>
+
+<div class="lb" id="lb" role="dialog" aria-label="مشغل الفيديو"><button type="button" aria-label="إغلاق">✕</button><video controls playsinline></video></div>
+
+<script>
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>40),{passive:true});
+// hover-play reels
+document.querySelectorAll('.reel').forEach(r=>{
+  const v=r.querySelector('video');
+  r.addEventListener('mouseenter',()=>v.play().catch(()=>{}));
+  r.addEventListener('mouseleave',()=>{v.pause();v.currentTime=0});
+  r.addEventListener('click',()=>openLb(r.dataset.src));
+});
+// lightbox
+const lb=document.getElementById('lb'),lv=lb.querySelector('video');
+function openLb(src){lv.src=src;lb.classList.add('on');lv.play().catch(()=>{})}
+function closeLb(){lb.classList.remove('on');lv.pause();lv.removeAttribute('src');lv.load()}
+lb.querySelector('button').addEventListener('click',closeLb);
+lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeLb()});
+// reel pill in hero scrolls to work and opens first video
+document.querySelector('.pill').addEventListener('click',e=>{e.preventDefault();openLb('media/web/commercial-2.mp4')});
+document.querySelectorAll('.film').forEach(f=>f.addEventListener('click',()=>openLb(f.dataset.src)));
+// rail arrows
+document.querySelectorAll('[data-d]').forEach(b=>b.addEventListener('click',()=>document.getElementById('rail').scrollBy({left:b.dataset.d*300,behavior:'smooth'})));
+// reveal
+if('IntersectionObserver' in window){
+  document.documentElement.classList.add('js');
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
+  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+}
+</script>
+</body>
+</html>
